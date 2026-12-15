@@ -1,10 +1,12 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ArcChooser extends StatefulWidget {
-  late ArcSelectedCallback arcSelectedCallback;
+  const ArcChooser({super.key, required this.arcSelectedCallback});
+
+  final ArcSelectedCallback arcSelectedCallback;
 
   @override
   State<StatefulWidget> createState() {
@@ -12,7 +14,8 @@ class ArcChooser extends StatefulWidget {
   }
 }
 
-class ChooserState extends State<ArcChooser> with SingleTickerProviderStateMixin {
+class ChooserState extends State<ArcChooser>
+    with SingleTickerProviderStateMixin {
   var slideValue = 200;
   Offset? centerPoint;
 
@@ -25,7 +28,7 @@ class ChooserState extends State<ArcChooser> with SingleTickerProviderStateMixin
   static double? angle = 45.0;
 
   static double angleInRadians = degreeToRadians(angle!);
-  static double? angleInRadiansByTwo = angleInRadians! / 2;
+  static double? angleInRadiansByTwo = angleInRadians / 2;
   static double? centerItemAngle = degreeToRadians(center! - (angle! / 2));
   List<ArcItem>? arcItems;
 
@@ -56,25 +59,41 @@ class ChooserState extends State<ArcChooser> with SingleTickerProviderStateMixin
   void initState() {
     arcItems = [];
 
-    arcItems!.add(ArcItem("UGH", [Color(0xFFF9D976), Color(0xfff39f86)], angleInRadiansByTwo! + userAngle));
-    arcItems!.add(ArcItem("OK", [Color(0xFF21e1fa), Color(0xff3bb8fd)], angleInRadiansByTwo! + userAngle + (angleInRadians)));
-    arcItems!.add(ArcItem("GOOD", [Color(0xFF3ee98a), Color(0xFF41f7c7)], angleInRadiansByTwo! + userAngle + (2 * angleInRadians)));
-    arcItems!.add(ArcItem("BAD", [Color(0xFFfe0944), Color(0xFFfeae96)], angleInRadiansByTwo! + userAngle + (3 * angleInRadians)));
-    arcItems!.add(ArcItem("UGH", [Color(0xFFF9D976), Color(0xfff39f86)], angleInRadiansByTwo! + userAngle + (4 * angleInRadians)));
-    arcItems!.add(ArcItem("OK", [Color(0xFF21e1fa), Color(0xff3bb8fd)], angleInRadiansByTwo! + userAngle + (5 * angleInRadians)));
-    arcItems!.add(ArcItem("GOOD", [Color(0xFF3ee98a), Color(0xFF41f7c7)], angleInRadiansByTwo! + userAngle + (6 * angleInRadians)));
-    arcItems!.add(ArcItem("BAD", [Color(0xFFfe0944), Color(0xFFfeae96)], angleInRadiansByTwo! + userAngle + (7 * angleInRadians)));
+    arcItems!.add(ArcItem("UGH", [Color(0xFFF9D976), Color(0xfff39f86)],
+        angleInRadiansByTwo! + userAngle));
+    arcItems!.add(ArcItem("OK", [Color(0xFF21e1fa), Color(0xff3bb8fd)],
+        angleInRadiansByTwo! + userAngle + (angleInRadians)));
+    arcItems!.add(ArcItem("GOOD", [Color(0xFF3ee98a), Color(0xFF41f7c7)],
+        angleInRadiansByTwo! + userAngle + (2 * angleInRadians)));
+    arcItems!.add(ArcItem("BAD", [Color(0xFFfe0944), Color(0xFFfeae96)],
+        angleInRadiansByTwo! + userAngle + (3 * angleInRadians)));
+    arcItems!.add(ArcItem("UGH", [Color(0xFFF9D976), Color(0xfff39f86)],
+        angleInRadiansByTwo! + userAngle + (4 * angleInRadians)));
+    arcItems!.add(ArcItem("OK", [Color(0xFF21e1fa), Color(0xff3bb8fd)],
+        angleInRadiansByTwo! + userAngle + (5 * angleInRadians)));
+    arcItems!.add(ArcItem("GOOD", [Color(0xFF3ee98a), Color(0xFF41f7c7)],
+        angleInRadiansByTwo! + userAngle + (6 * angleInRadians)));
+    arcItems!.add(ArcItem("BAD", [Color(0xFFfe0944), Color(0xFFfeae96)],
+        angleInRadiansByTwo! + userAngle + (7 * angleInRadians)));
 
-    animation = new AnimationController(duration: const Duration(milliseconds: 200), vsync: this);
+    animation = new AnimationController(
+        duration: const Duration(milliseconds: 200), vsync: this);
     animation?.addListener(() {
       userAngle = lerpDouble(animationStart, animationEnd, animation!.value)!;
       setState(() {
         for (int i = 0; i < arcItems!.length; i++) {
-          arcItems?[i].startAngle = angleInRadiansByTwo! + userAngle + (i * angleInRadians);
+          arcItems?[i].startAngle =
+              angleInRadiansByTwo! + userAngle + (i * angleInRadians);
         }
       });
     });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    animation?.dispose();
+    super.dispose();
   }
 
   @override
@@ -104,7 +123,8 @@ class ChooserState extends State<ArcChooser> with SingleTickerProviderStateMixin
         userAngle += freshAngle - startAngle!;
         setState(() {
           for (int i = 0; i < arcItems!.length; i++) {
-            arcItems![i].startAngle = angleInRadiansByTwo! + userAngle + (i * angleInRadians);
+            arcItems![i].startAngle =
+                angleInRadiansByTwo! + userAngle + (i * angleInRadians);
           }
         });
         startAngle = freshAngle;
@@ -130,13 +150,18 @@ class ChooserState extends State<ArcChooser> with SingleTickerProviderStateMixin
         }
 
         if (arcSelectedCallback != null) {
-          arcSelectedCallback!(currentPosition, arcItems![(currentPosition >= (arcItems!.length - 1)) ? 0 : currentPosition + 1]);
+          arcSelectedCallback!(
+              currentPosition,
+              arcItems![(currentPosition >= (arcItems!.length - 1))
+                  ? 0
+                  : currentPosition + 1]);
         }
 
         animation!.forward(from: 0.0);
       },
       child: CustomPaint(
-        size: Size(MediaQuery.of(context).size.width, MediaQuery.of(context).size.width * 1 / 1.5),
+        size: Size(MediaQuery.of(context).size.width,
+            MediaQuery.of(context).size.width * 1 / 1.5),
         painter: ChooserPainter(arcItems!, angleInRadians),
       ),
     );
@@ -233,7 +258,12 @@ class ChooserPainter extends CustomPainter {
             ).createShader(dummyRect));
 
       //Draw text
-      TextSpan span = new TextSpan(style: new TextStyle(fontWeight: FontWeight.normal, fontSize: 32.0, color: Colors.white), text: arcItems![i].text);
+      TextSpan span = new TextSpan(
+          style: new TextStyle(
+              fontWeight: FontWeight.normal,
+              fontSize: 32.0,
+              color: Colors.white),
+          text: arcItems![i].text);
       TextPainter tp = new TextPainter(
         text: span,
         textAlign: TextAlign.center,
@@ -245,62 +275,101 @@ class ChooserPainter extends CustomPainter {
       double f = tp.width / 2;
       double t = sqrt((radiusText * radiusText) + (f * f));
 
-      double additionalAngle = acos(((t * t) + (radiusText * radiusText) - (f * f)) / (2 * t * radiusText));
+      double additionalAngle = acos(
+          ((t * t) + (radiusText * radiusText) - (f * f)) /
+              (2 * t * radiusText));
 
-      double tX = center.dx + radiusText * cos(arcItems![i].startAngle + angleInRadiansByTwo! - additionalAngle); // - (tp.width/2);
-      double tY = center.dy + radiusText * sin(arcItems![i].startAngle + angleInRadiansByTwo! - additionalAngle); // - (tp.height/2);
+      double tX = center.dx +
+          radiusText *
+              cos(arcItems![i].startAngle +
+                  angleInRadiansByTwo! -
+                  additionalAngle); // - (tp.width/2);
+      double tY = center.dy +
+          radiusText *
+              sin(arcItems![i].startAngle +
+                  angleInRadiansByTwo! -
+                  additionalAngle); // - (tp.height/2);
 
       canvas.save();
       canvas.translate(tX, tY);
 //      canvas.rotate(arcItems[i].startAngle + angleInRadiansByTwo);
-      canvas.rotate(arcItems![i].startAngle + angleInRadians! + angleInRadians! + angleInRadiansByTwo!);
+      canvas.rotate(arcItems![i].startAngle +
+          angleInRadians! +
+          angleInRadians! +
+          angleInRadiansByTwo!);
       tp.paint(canvas, new Offset(0.0, 0.0));
       canvas.restore();
 
       //big lines
       canvas.drawLine(
-          new Offset(center.dx + radius4 * cos(arcItems![i].startAngle), center.dy + radius4 * sin(arcItems![i].startAngle)), center, linePaint);
+          new Offset(center.dx + radius4 * cos(arcItems![i].startAngle),
+              center.dy + radius4 * sin(arcItems![i].startAngle)),
+          center,
+          linePaint);
 
       canvas.drawLine(
-          new Offset(center.dx + radius4 * cos(arcItems![i].startAngle + angleInRadiansByTwo!),
-              center.dy + radius4 * sin(arcItems![i].startAngle + angleInRadiansByTwo!)),
+          new Offset(
+              center.dx +
+                  radius4 * cos(arcItems![i].startAngle + angleInRadiansByTwo!),
+              center.dy +
+                  radius4 *
+                      sin(arcItems![i].startAngle + angleInRadiansByTwo!)),
           center,
           linePaint);
 
       //small lines
       canvas.drawLine(
-          new Offset(center.dx + radius5 * cos(arcItems![i].startAngle + angleInRadians1!),
-              center.dy + radius5 * sin(arcItems![i].startAngle + angleInRadians1!)),
+          new Offset(
+              center.dx +
+                  radius5 * cos(arcItems![i].startAngle + angleInRadians1!),
+              center.dy +
+                  radius5 * sin(arcItems![i].startAngle + angleInRadians1!)),
           center,
           linePaint);
 
       canvas.drawLine(
-          new Offset(center.dx + radius5 * cos(arcItems![i].startAngle + angleInRadians2!),
-              center.dy + radius5 * sin(arcItems![i].startAngle + angleInRadians2!)),
+          new Offset(
+              center.dx +
+                  radius5 * cos(arcItems![i].startAngle + angleInRadians2!),
+              center.dy +
+                  radius5 * sin(arcItems![i].startAngle + angleInRadians2!)),
           center,
           linePaint);
 
       canvas.drawLine(
-          new Offset(center.dx + radius5 * cos(arcItems![i].startAngle + angleInRadians3!),
-              center.dy + radius5 * sin(arcItems![i].startAngle + angleInRadians3!)),
+          new Offset(
+              center.dx +
+                  radius5 * cos(arcItems![i].startAngle + angleInRadians3!),
+              center.dy +
+                  radius5 * sin(arcItems![i].startAngle + angleInRadians3!)),
           center,
           linePaint);
 
       canvas.drawLine(
-          new Offset(center.dx + radius5 * cos(arcItems![i].startAngle + angleInRadians4!),
-              center.dy + radius5 * sin(arcItems![i].startAngle + angleInRadians4!)),
+          new Offset(
+              center.dx +
+                  radius5 * cos(arcItems![i].startAngle + angleInRadians4!),
+              center.dy +
+                  radius5 * sin(arcItems![i].startAngle + angleInRadians4!)),
           center,
           linePaint);
     }
 
     //shadow
     Path shadowPath = new Path();
-    shadowPath.addArc(Rect.fromLTRB(leftX3, topY3, rightX3, bottomY3), ChooserState.degreeToRadians(180.0), ChooserState.degreeToRadians(180.0));
+    shadowPath.addArc(
+        Rect.fromLTRB(leftX3, topY3, rightX3, bottomY3),
+        ChooserState.degreeToRadians(180.0),
+        ChooserState.degreeToRadians(180.0));
     canvas.drawShadow(shadowPath, Colors.black, 18.0, true);
 
     //bottom white arc
     canvas.drawArc(
-        Rect.fromLTRB(leftX, topY, rightX, bottomY), ChooserState.degreeToRadians(180.0), ChooserState.degreeToRadians(180.0), true, whitePaint);
+        Rect.fromLTRB(leftX, topY, rightX, bottomY),
+        ChooserState.degreeToRadians(180.0),
+        ChooserState.degreeToRadians(180.0),
+        true,
+        whitePaint);
   }
 
   @override

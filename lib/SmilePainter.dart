@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SmilePainter extends CustomPainter {
   //debugging Paint
@@ -88,10 +88,14 @@ class SmilePainter extends CustomPainter {
 
       badReview = ReviewState(
           Offset(leftSmileX, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
-          Offset(startingX! + oneThirdOfDia!, startingY! + radius! + (oneThirdOfDiaByTwo!)),
-          Offset(endingX! - radius!, startingY! + radius! + (oneThirdOfDiaByTwo!)),
-          Offset(endingX! - oneThirdOfDia!, startingY! + radius! + (oneThirdOfDiaByTwo!)),
-          Offset(endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(startingX! + oneThirdOfDia!,
+              startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - radius!, startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(endingX! - oneThirdOfDia!,
+              startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Color(0xFFfe0944),
           Color(0xFFfeae96),
           Color(0xFFfe5c6e),
@@ -113,29 +117,40 @@ class SmilePainter extends CustomPainter {
           Offset(diameter!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Offset(endingX! - radius!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Offset(startingX! + radius!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
-          Offset(endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Color(0xFF21e1fa),
           Color(0xff3bb8fd),
           Color(0xFF28cdfc),
           'OK');
 
       goodReview = ReviewState(
-          Offset(startingX! + (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
-          Offset(startingX! + oneThirdOfDia!, startingY! + (diameter! - oneThirdOfDiaByTwo!)),
-          Offset(endingX! - radius!, startingY! + (diameter! - oneThirdOfDiaByTwo!)),
-          Offset(endingX! - oneThirdOfDia!, startingY! + (diameter! - oneThirdOfDiaByTwo!)),
-          Offset(endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
+          Offset(
+              startingX! + (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
+          Offset(startingX! + oneThirdOfDia!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(endingX! - radius!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(endingX! - oneThirdOfDia!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
           Color(0xFF3ee98a),
           Color(0xFF41f7c7),
           Color(0xFF41f7c6),
           'GOOD');
 
       //get max width of text, that is width of GOOD text
-      TextSpan spanGood = new TextSpan(style: new TextStyle(fontWeight: FontWeight.bold, fontSize: 52.0, color: okReview!.titleColor), text: "GOOD");
-      TextPainter tpGood = new TextPainter(text: spanGood, textDirection: TextDirection.ltr);
+      TextSpan spanGood = new TextSpan(
+          style: new TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 52.0,
+              color: okReview!.titleColor),
+          text: "GOOD");
+      TextPainter tpGood =
+          new TextPainter(text: spanGood, textDirection: TextDirection.ltr);
       tpGood.layout();
       double goodWidth = tpGood.width;
-      double halfGoodWidth = goodWidth / 2;
 
       //center points of BIG labels
       centerCenter = halfWidth;
@@ -207,10 +222,12 @@ class SmilePainter extends CustomPainter {
 
       if (slideValue <= 100) {
         diff = slideValue / 100;
-        tween = lerpDouble(eyeY - (eyeRadiusbythree! * 0.6), eyeY - eyeRadius!, diff);
+        tween = lerpDouble(
+            eyeY - (eyeRadiusbythree! * 0.6), eyeY - eyeRadius!, diff);
       } else if (slideValue > 300) {
         diff = (slideValue - 300) / 100;
-        tween = lerpDouble(eyeY - eyeRadius!, eyeY - (eyeRadiusbythree! * 0.6), diff);
+        tween = lerpDouble(
+            eyeY - eyeRadius!, eyeY - (eyeRadiusbythree! * 0.6), diff);
       }
 
       List<Offset> polygonPath = [];
@@ -241,7 +258,6 @@ class SmilePainter extends CustomPainter {
       double? leftTweenY = -1.0;
 
       double? rightTweenX = -1.0;
-      double? rightTweenY = -1.0;
 
       if (slideValue <= 100) {
 //      bad to ugh
@@ -250,7 +266,6 @@ class SmilePainter extends CustomPainter {
         leftTweenY = lerpDouble(eyeY - eyeRadius!, eyeY, diff);
 
         rightTweenX = lerpDouble(rightEyeX + eyeRadius!, rightEyeX, diff);
-        rightTweenY = lerpDouble(eyeY, eyeY - (eyeRadius! + eyeRadiusbythree!), diff);
       } else {
 //      ugh to ok
         diff = (slideValue - 100) / 100;
@@ -259,14 +274,23 @@ class SmilePainter extends CustomPainter {
         leftTweenY = lerpDouble(eyeY, eyeY - eyeRadius!, diff);
 
         rightTweenX = lerpDouble(rightEyeX, rightEyeX + eyeRadius!, diff);
-        rightTweenY = lerpDouble(eyeY - (eyeRadius! + eyeRadiusbythree!), eyeY, diff);
       }
 
       canvas.drawOval(
-          Rect.fromLTRB(leftEyeX - (eyeRadius! + eyeRadiusbythree!), eyeY - (eyeRadius! + eyeRadiusbythree!), leftTweenX!, leftTweenY!), whitePaint);
+          Rect.fromLTRB(
+              leftEyeX - (eyeRadius! + eyeRadiusbythree!),
+              eyeY - (eyeRadius! + eyeRadiusbythree!),
+              leftTweenX!,
+              leftTweenY!),
+          whitePaint);
 
       canvas.drawOval(
-          Rect.fromLTRB(rightTweenX!, eyeY, rightEyeX + (eyeRadius! + eyeRadiusbythree!), eyeY - (eyeRadius! + eyeRadiusbythree!)), whitePaint);
+          Rect.fromLTRB(
+              rightTweenX!,
+              eyeY,
+              rightEyeX + (eyeRadius! + eyeRadiusbythree!),
+              eyeY - (eyeRadius! + eyeRadiusbythree!)),
+          whitePaint);
     }
 
     //---------------------------------------------------------------
@@ -307,41 +331,59 @@ class SmilePainter extends CustomPainter {
     //--------------------------------------------------------------
   }
 
-  tweenText(ReviewState centerReview, ReviewState rightReview, double diff, Canvas canvas) {
+  tweenText(ReviewState centerReview, ReviewState rightReview, double diff,
+      Canvas canvas) {
     currentState = ReviewState.lerp(centerReview, rightReview, diff);
 
     TextSpan spanCenter = new TextSpan(
-        style: new TextStyle(fontWeight: FontWeight.bold, fontSize: 52.0, color: centerReview.titleColor.withAlpha(255 - (255 * diff).round())),
+        style: new TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 52.0,
+            color:
+                centerReview.titleColor.withAlpha(255 - (255 * diff).round())),
         text: centerReview.title);
-    TextPainter tpCenter = new TextPainter(text: spanCenter, textDirection: TextDirection.ltr);
+    TextPainter tpCenter =
+        new TextPainter(text: spanCenter, textDirection: TextDirection.ltr);
 
     TextSpan spanRight = new TextSpan(
-        style: new TextStyle(fontWeight: FontWeight.bold, fontSize: 52.0, color: rightReview.titleColor.withAlpha((255 * diff).round())),
+        style: new TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 52.0,
+            color: rightReview.titleColor.withAlpha((255 * diff).round())),
         text: rightReview.title);
-    TextPainter tpRight = new TextPainter(text: spanRight, textDirection: TextDirection.ltr);
+    TextPainter tpRight =
+        new TextPainter(text: spanRight, textDirection: TextDirection.ltr);
 
     tpCenter.layout();
     tpRight.layout();
 
-    Offset centerOffset = new Offset(centerCenter! - (tpCenter.width / 2), smileHeight!);
-    Offset centerToLeftOffset = new Offset(leftCenter! - (tpCenter.width / 2), smileHeight!);
+    Offset centerOffset =
+        new Offset(centerCenter! - (tpCenter.width / 2), smileHeight!);
+    Offset centerToLeftOffset =
+        new Offset(leftCenter! - (tpCenter.width / 2), smileHeight!);
 
-    Offset rightOffset = new Offset(rightCenter! - (tpRight.width / 2), smileHeight!);
-    Offset rightToCenterOffset = new Offset(centerCenter! - (tpRight.width / 2), smileHeight!);
+    Offset rightOffset =
+        new Offset(rightCenter! - (tpRight.width / 2), smileHeight!);
+    Offset rightToCenterOffset =
+        new Offset(centerCenter! - (tpRight.width / 2), smileHeight!);
 
-    tpCenter.paint(canvas, Offset.lerp(centerOffset, centerToLeftOffset, diff)!);
+    tpCenter.paint(
+        canvas, Offset.lerp(centerOffset, centerToLeftOffset, diff)!);
     tpRight.paint(canvas, Offset.lerp(rightOffset, rightToCenterOffset, diff)!);
   }
 
   Path getSmilePath(ReviewState state) {
     var smilePath = Path();
     smilePath.moveTo(state.leftOffset.dx, state.leftOffset.dy);
-    smilePath.quadraticBezierTo(state.leftHandle.dx, state.leftHandle.dy, state.centerOffset.dx, state.centerOffset.dy);
-    smilePath.quadraticBezierTo(state.rightHandle.dx, state.rightHandle.dy, state.rightOffset.dx, state.rightOffset.dy);
+    smilePath.quadraticBezierTo(state.leftHandle.dx, state.leftHandle.dy,
+        state.centerOffset.dx, state.centerOffset.dy);
+    smilePath.quadraticBezierTo(state.rightHandle.dx, state.rightHandle.dy,
+        state.rightOffset.dx, state.rightOffset.dy);
     return smilePath;
   }
 
-  Paint genGradientPaint(Rect rect, Color startColor, Color endColor, PaintingStyle style) {
+  Paint genGradientPaint(
+      Rect rect, Color startColor, Color endColor, PaintingStyle style) {
     final Gradient gradient = new LinearGradient(
       colors: <Color>[
         startColor,
@@ -376,8 +418,16 @@ class ReviewState {
   Color startColor;
   Color endColor;
 
-  ReviewState(this.leftOffset, this.leftHandle, this.centerOffset, this.rightHandle, this.rightOffset, this.startColor, this.endColor,
-      this.titleColor, this.title);
+  ReviewState(
+      this.leftOffset,
+      this.leftHandle,
+      this.centerOffset,
+      this.rightHandle,
+      this.rightOffset,
+      this.startColor,
+      this.endColor,
+      this.titleColor,
+      this.title);
 
   //create new state between given two states.
   static ReviewState lerp(ReviewState start, ReviewState end, double ratio) {
