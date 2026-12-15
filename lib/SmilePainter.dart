@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SmilePainter extends CustomPainter {
   //debugging Paint
@@ -15,42 +15,42 @@ class SmilePainter extends CustomPainter {
 
   int slideValue = 200;
 
-  ReviewState badReview;
-  ReviewState ughReview;
-  ReviewState okReview;
-  ReviewState goodReview;
+  ReviewState? badReview;
+  ReviewState? ughReview;
+  ReviewState? okReview;
+  ReviewState? goodReview;
 
-  double centerCenter;
-  double leftCenter;
-  double rightCenter;
+  double? centerCenter;
+  double? leftCenter;
+  double? rightCenter;
 
-  double smileHeight;
-  double halfWidth;
-  double halfHeight;
+  double? smileHeight;
+  double? halfWidth;
+  double? halfHeight;
 
-  double radius;
-  double diameter;
-  double startingY;
-  double startingX;
+  double? radius;
+  double? diameter;
+  double? startingY;
+  double? startingX;
 
-  double endingX;
-  double endingY;
+  double? endingX;
+  double? endingY;
 
-  double oneThirdOfDia;
+  double? oneThirdOfDia;
 
-  double oneThirdOfDiaByTwo;
+  double? oneThirdOfDiaByTwo;
 
-  double eyeRadius;
+  double? eyeRadius;
 
-  double eyeRadiusbythree;
+  double? eyeRadiusbythree;
 
-  double eyeRadiusbytwo;
+  double? eyeRadiusbytwo;
 
   SmilePainter(int slideValue) : slideValue = slideValue;
 
-  Size lastSize;
+  Size? lastSize;
 
-  ReviewState currentState;
+  ReviewState? currentState;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -59,76 +59,82 @@ class SmilePainter extends CustomPainter {
 
       smileHeight = size.width / 2;
       halfWidth = size.width / 2;
-      halfHeight = smileHeight / 2;
+      halfHeight = (smileHeight! / 2);
 
       radius = 0.0;
       eyeRadius = 10.0;
-      if (smileHeight < size.width) {
-        radius = halfHeight - 16.0;
+      if (smileHeight! < size.width) {
+        radius = (halfHeight! - 16.0);
       } else {
-        radius = halfWidth - 16.0;
+        radius = (halfWidth! - 16.0);
       }
-      eyeRadius = radius / 6.5;
-      eyeRadiusbythree = eyeRadius/3;
-      eyeRadiusbytwo = eyeRadius/2;
+      eyeRadius = radius! / 6.5;
+      eyeRadiusbythree = eyeRadius! / 3;
+      eyeRadiusbytwo = eyeRadius! / 2;
 
-      diameter = radius * 2;
+      diameter = radius! * 2;
       //left top corner
-      startingX = halfWidth - radius;
-      startingY = halfHeight - radius;
+      startingX = halfWidth! - radius!;
+      startingY = halfHeight! - radius!;
 
-      oneThirdOfDia = (diameter / 3);
-      oneThirdOfDiaByTwo = oneThirdOfDia / 2;
+      oneThirdOfDia = (diameter! / 3);
+      oneThirdOfDiaByTwo = oneThirdOfDia! / 2;
 
       //bottom right corner
-      endingX = halfWidth + radius;
-      endingY = halfHeight + radius;
+      endingX = halfWidth! + radius!;
+      endingY = halfHeight! + radius!;
 
-      final leftSmileX = startingX + (radius / 2);
+      final leftSmileX = startingX! + (radius! / 2);
 
       badReview = ReviewState(
-          Offset(leftSmileX, endingY - (oneThirdOfDiaByTwo * 1.5)),
-          Offset(startingX + oneThirdOfDia,
-              startingY + radius + (oneThirdOfDiaByTwo)),
-          Offset(endingX - radius, startingY + radius + (oneThirdOfDiaByTwo)),
-          Offset(endingX - oneThirdOfDia,
-              startingY + radius + (oneThirdOfDiaByTwo)),
-          Offset(endingX - (radius / 2), endingY - (oneThirdOfDiaByTwo * 1.5)),
+          Offset(leftSmileX, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(startingX! + oneThirdOfDia!,
+              startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - radius!, startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(endingX! - oneThirdOfDia!,
+              startingY! + radius! + (oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Color(0xFFfe0944),
           Color(0xFFfeae96),
           Color(0xFFfe5c6e),
           'BAD');
 
       ughReview = ReviewState(
-          Offset(leftSmileX, endingY - (radius / 2)),
-          Offset(diameter, endingY - oneThirdOfDia),
-          Offset(endingX - radius, endingY - oneThirdOfDia),
-          Offset(endingX - (radius / 2), endingY - oneThirdOfDia),
-          Offset(endingX - (radius / 2), endingY - oneThirdOfDia),
+          Offset(leftSmileX, endingY! - (radius! / 2)),
+          Offset(diameter!, endingY! - oneThirdOfDia!),
+          Offset(endingX! - radius!, endingY! - oneThirdOfDia!),
+          Offset(endingX! - (radius! / 2), endingY! - oneThirdOfDia!),
+          Offset(endingX! - (radius! / 2), endingY! - oneThirdOfDia!),
           Color(0xFFF9D976),
           Color(0xfff39f86),
           Color(0xFFf6bc7e),
           'UGH');
 
       okReview = ReviewState(
-          Offset(leftSmileX, endingY - (oneThirdOfDiaByTwo * 1.5)),
-          Offset(diameter, endingY - (oneThirdOfDiaByTwo * 1.5)),
-          Offset(endingX - radius, endingY - (oneThirdOfDiaByTwo * 1.5)),
-          Offset(startingX + radius, endingY - (oneThirdOfDiaByTwo * 1.5)),
-          Offset(endingX - (radius / 2), endingY - (oneThirdOfDiaByTwo * 1.5)),
+          Offset(leftSmileX, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(diameter!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(endingX! - radius!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(startingX! + radius!, endingY! - (oneThirdOfDiaByTwo! * 1.5)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 1.5)),
           Color(0xFF21e1fa),
           Color(0xff3bb8fd),
           Color(0xFF28cdfc),
           'OK');
 
       goodReview = ReviewState(
-          Offset(startingX + (radius / 2), endingY - (oneThirdOfDiaByTwo * 2)),
-          Offset(startingX + oneThirdOfDia,
-              startingY + (diameter - oneThirdOfDiaByTwo)),
-          Offset(endingX - radius, startingY + (diameter - oneThirdOfDiaByTwo)),
-          Offset(endingX - oneThirdOfDia,
-              startingY + (diameter - oneThirdOfDiaByTwo)),
-          Offset(endingX - (radius / 2), endingY - (oneThirdOfDiaByTwo * 2)),
+          Offset(
+              startingX! + (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
+          Offset(startingX! + oneThirdOfDia!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(endingX! - radius!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(endingX! - oneThirdOfDia!,
+              startingY! + (diameter! - oneThirdOfDiaByTwo!)),
+          Offset(
+              endingX! - (radius! / 2), endingY! - (oneThirdOfDiaByTwo! * 2)),
           Color(0xFF3ee98a),
           Color(0xFF41f7c7),
           Color(0xFF41f7c6),
@@ -139,106 +145,105 @@ class SmilePainter extends CustomPainter {
           style: new TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 52.0,
-              color: okReview.titleColor),
+              color: okReview!.titleColor),
           text: "GOOD");
       TextPainter tpGood =
           new TextPainter(text: spanGood, textDirection: TextDirection.ltr);
       tpGood.layout();
       double goodWidth = tpGood.width;
-      double halfGoodWidth = goodWidth / 2;
 
       //center points of BIG labels
       centerCenter = halfWidth;
-      leftCenter = centerCenter - goodWidth;
-      rightCenter = centerCenter + goodWidth;
+      leftCenter = centerCenter! - goodWidth;
+      rightCenter = centerCenter! + goodWidth;
     }
 
     if (slideValue <= 100) {
-      tweenText(badReview, ughReview, slideValue / 100, canvas);
+      tweenText(badReview!, ughReview!, slideValue / 100, canvas);
     } else if (slideValue <= 200) {
-      tweenText(ughReview, okReview, (slideValue - 100) / 100, canvas);
+      tweenText(ughReview!, okReview!, (slideValue - 100) / 100, canvas);
     } else if (slideValue <= 300) {
-      tweenText(okReview, goodReview, (slideValue - 200) / 100, canvas);
+      tweenText(okReview!, goodReview!, (slideValue - 200) / 100, canvas);
     } else if (slideValue <= 400) {
-      tweenText(goodReview, badReview, (slideValue - 300) / 100, canvas);
+      tweenText(goodReview!, badReview!, (slideValue - 300) / 100, canvas);
     }
 
     //draw the outer circle------------------------------------------
 
-    final centerPoint = Offset(halfWidth, halfHeight);
+    final centerPoint = Offset(halfWidth!, halfHeight!);
     final circlePaint = genGradientPaint(
       new Rect.fromCircle(
         center: centerPoint,
-        radius: radius,
+        radius: radius!,
       ),
-      currentState.startColor,
-      currentState.endColor,
+      currentState!.startColor,
+      currentState!.endColor,
       PaintingStyle.stroke,
     )..strokeCap = StrokeCap.round;
 
-    canvas.drawCircle(centerPoint, radius, circlePaint);
+    canvas.drawCircle(centerPoint, radius!, circlePaint);
     //---------------------------------------------------------------
 
     //draw smile curve with path ------------------------------------------
-    canvas.drawPath(getSmilePath(currentState), circlePaint);
+    canvas.drawPath(getSmilePath(currentState!), circlePaint);
 
     //---------------------------------------------------------------
 
     //draw eyes---------------------------------------------------
     //ele calc
-    final leftEyeX = startingX + oneThirdOfDia;
-    final eyeY = startingY + (oneThirdOfDia + oneThirdOfDiaByTwo / 4);
-    final rightEyeX = startingX + (oneThirdOfDia * 2);
+    final leftEyeX = startingX! + oneThirdOfDia!;
+    final eyeY = startingY! + (oneThirdOfDia! + oneThirdOfDiaByTwo! / 4);
+    final rightEyeX = startingX! + (oneThirdOfDia! * 2);
 
     final leftEyePoint = Offset(leftEyeX, eyeY);
     final rightEyePoint = Offset(rightEyeX, eyeY);
 
     final Paint leftEyePaintFill = genGradientPaint(
-      new Rect.fromCircle(center: leftEyePoint, radius: eyeRadius),
-      currentState.startColor,
-      currentState.endColor,
+      new Rect.fromCircle(center: leftEyePoint, radius: eyeRadius!),
+      currentState!.startColor,
+      currentState!.endColor,
       PaintingStyle.fill,
     );
 
     final Paint rightEyePaintFill = genGradientPaint(
-      new Rect.fromCircle(center: rightEyePoint, radius: eyeRadius),
-      currentState.startColor,
-      currentState.endColor,
+      new Rect.fromCircle(center: rightEyePoint, radius: eyeRadius!),
+      currentState!.startColor,
+      currentState!.endColor,
       PaintingStyle.fill,
     );
 
-    canvas.drawCircle(leftEyePoint, eyeRadius, leftEyePaintFill);
-    canvas.drawCircle(rightEyePoint, eyeRadius, rightEyePaintFill);
+    canvas.drawCircle(leftEyePoint, eyeRadius!, leftEyePaintFill);
+    canvas.drawCircle(rightEyePoint, eyeRadius!, rightEyePaintFill);
 
     //draw the edges of BAD Review
     if (slideValue <= 100 || slideValue > 300) {
-
       double diff = -1.0;
-      double tween = -1.0;
+      double? tween = -1.0;
 
       if (slideValue <= 100) {
         diff = slideValue / 100;
-        tween = lerpDouble(eyeY-(eyeRadiusbythree*0.6), eyeY-eyeRadius, diff);
+        tween = lerpDouble(
+            eyeY - (eyeRadiusbythree! * 0.6), eyeY - eyeRadius!, diff);
       } else if (slideValue > 300) {
         diff = (slideValue - 300) / 100;
-        tween = lerpDouble(eyeY-eyeRadius, eyeY-(eyeRadiusbythree*0.6), diff);
-
+        tween = lerpDouble(
+            eyeY - eyeRadius!, eyeY - (eyeRadiusbythree! * 0.6), diff);
       }
 
-      List<Offset> polygonPath = List<Offset>();
-      polygonPath.add(Offset(leftEyeX-eyeRadiusbytwo, eyeY-eyeRadius));
-      polygonPath.add(Offset(leftEyeX+eyeRadius, tween));
-      polygonPath.add(Offset(leftEyeX+eyeRadius, eyeY-eyeRadius));
+      List<Offset> polygonPath = [];
+      polygonPath.add(Offset(leftEyeX - eyeRadiusbytwo!, eyeY - eyeRadius!));
+      polygonPath.add(Offset(leftEyeX + eyeRadius!, tween!));
+      polygonPath.add(Offset(leftEyeX + eyeRadius!, eyeY - eyeRadius!));
 
       Path clipPath = new Path();
       clipPath.addPolygon(polygonPath, true);
 
       canvas.drawPath(clipPath, whitePaint);
 
-      List<Offset> polygonPath2 = List<Offset>();
-      polygonPath2.add(Offset(rightEyeX+eyeRadiusbytwo, eyeY-eyeRadius));
-      polygonPath2.add(Offset(rightEyeX-eyeRadius, tween));
-      polygonPath2.add(Offset(rightEyeX-eyeRadius, eyeY-eyeRadius));
+      List<Offset> polygonPath2 = [];
+      polygonPath2.add(Offset(rightEyeX + eyeRadiusbytwo!, eyeY - eyeRadius!));
+      polygonPath2.add(Offset(rightEyeX - eyeRadius!, tween));
+      polygonPath2.add(Offset(rightEyeX - eyeRadius!, eyeY - eyeRadius!));
 
       Path clipPath2 = new Path();
       clipPath2.addPolygon(polygonPath2, true);
@@ -248,41 +253,45 @@ class SmilePainter extends CustomPainter {
 
     //draw the balls of UGH Review
     if (slideValue > 0 && slideValue < 200) {
-
       double diff = -1.0;
-      double leftTweenX = -1.0;
-      double leftTweenY = -1.0;
+      double? leftTweenX = -1.0;
+      double? leftTweenY = -1.0;
 
-      double rightTweenX = -1.0;
-      double rightTweenY = -1.0;
+      double? rightTweenX = -1.0;
 
       if (slideValue <= 100) {
 //      bad to ugh
         diff = slideValue / 100;
-        leftTweenX = lerpDouble(leftEyeX-eyeRadius, leftEyeX, diff);
-        leftTweenY = lerpDouble(eyeY-eyeRadius, eyeY, diff);
+        leftTweenX = lerpDouble(leftEyeX - eyeRadius!, leftEyeX, diff);
+        leftTweenY = lerpDouble(eyeY - eyeRadius!, eyeY, diff);
 
-        rightTweenX = lerpDouble(rightEyeX+eyeRadius, rightEyeX, diff);
-        rightTweenY = lerpDouble(eyeY, eyeY-(eyeRadius+eyeRadiusbythree), diff);
-
+        rightTweenX = lerpDouble(rightEyeX + eyeRadius!, rightEyeX, diff);
       } else {
 //      ugh to ok
         diff = (slideValue - 100) / 100;
 
-        leftTweenX = lerpDouble(leftEyeX, leftEyeX-eyeRadius, diff);
-        leftTweenY = lerpDouble(eyeY, eyeY-eyeRadius, diff);
+        leftTweenX = lerpDouble(leftEyeX, leftEyeX - eyeRadius!, diff);
+        leftTweenY = lerpDouble(eyeY, eyeY - eyeRadius!, diff);
 
-        rightTweenX = lerpDouble(rightEyeX, rightEyeX+eyeRadius, diff);
-        rightTweenY = lerpDouble(eyeY-(eyeRadius+eyeRadiusbythree), eyeY, diff);
-
-
+        rightTweenX = lerpDouble(rightEyeX, rightEyeX + eyeRadius!, diff);
       }
 
-      canvas.drawOval(Rect.fromLTRB(leftEyeX-(eyeRadius+eyeRadiusbythree), eyeY-(eyeRadius+eyeRadiusbythree), leftTweenX, leftTweenY), whitePaint);
+      canvas.drawOval(
+          Rect.fromLTRB(
+              leftEyeX - (eyeRadius! + eyeRadiusbythree!),
+              eyeY - (eyeRadius! + eyeRadiusbythree!),
+              leftTweenX!,
+              leftTweenY!),
+          whitePaint);
 
-      canvas.drawOval(Rect.fromLTRB(rightTweenX, eyeY, rightEyeX+(eyeRadius+eyeRadiusbythree), eyeY-(eyeRadius+eyeRadiusbythree)), whitePaint);
+      canvas.drawOval(
+          Rect.fromLTRB(
+              rightTweenX!,
+              eyeY,
+              rightEyeX + (eyeRadius! + eyeRadiusbythree!),
+              eyeY - (eyeRadius! + eyeRadiusbythree!)),
+          whitePaint);
     }
-
 
     //---------------------------------------------------------------
 
@@ -320,7 +329,6 @@ class SmilePainter extends CustomPainter {
 //    canvas.drawLine(Offset(endingX - oneThirdOfDiaByTwo, startingY),
 //        Offset(endingX - oneThirdOfDiaByTwo, endingY), debugPaint);
     //--------------------------------------------------------------
-
   }
 
   tweenText(ReviewState centerReview, ReviewState rightReview, double diff,
@@ -350,17 +358,18 @@ class SmilePainter extends CustomPainter {
     tpRight.layout();
 
     Offset centerOffset =
-        new Offset(centerCenter - (tpCenter.width / 2), smileHeight);
+        new Offset(centerCenter! - (tpCenter.width / 2), smileHeight!);
     Offset centerToLeftOffset =
-        new Offset(leftCenter - (tpCenter.width / 2), smileHeight);
+        new Offset(leftCenter! - (tpCenter.width / 2), smileHeight!);
 
     Offset rightOffset =
-        new Offset(rightCenter - (tpRight.width / 2), smileHeight);
+        new Offset(rightCenter! - (tpRight.width / 2), smileHeight!);
     Offset rightToCenterOffset =
-        new Offset(centerCenter - (tpRight.width / 2), smileHeight);
+        new Offset(centerCenter! - (tpRight.width / 2), smileHeight!);
 
-    tpCenter.paint(canvas, Offset.lerp(centerOffset, centerToLeftOffset, diff));
-    tpRight.paint(canvas, Offset.lerp(rightOffset, rightToCenterOffset, diff));
+    tpCenter.paint(
+        canvas, Offset.lerp(centerOffset, centerToLeftOffset, diff)!);
+    tpRight.paint(canvas, Offset.lerp(rightOffset, rightToCenterOffset, diff)!);
   }
 
   Path getSmilePath(ReviewState state) {
@@ -426,13 +435,13 @@ class ReviewState {
     var endColor = Color.lerp(start.endColor, end.endColor, ratio);
 
     return ReviewState(
-        Offset.lerp(start.leftOffset,end.leftOffset, ratio),
-        Offset.lerp(start.leftHandle, end.leftHandle, ratio),
-        Offset.lerp(start.centerOffset, end.centerOffset, ratio),
-        Offset.lerp(start.rightHandle, end.rightHandle, ratio),
-        Offset.lerp(start.rightOffset, end.rightOffset, ratio),
-        startColor,
-        endColor,
+        Offset.lerp(start.leftOffset, end.leftOffset, ratio)!,
+        Offset.lerp(start.leftHandle, end.leftHandle, ratio)!,
+        Offset.lerp(start.centerOffset, end.centerOffset, ratio)!,
+        Offset.lerp(start.rightHandle, end.rightHandle, ratio)!,
+        Offset.lerp(start.rightOffset, end.rightOffset, ratio)!,
+        startColor!,
+        endColor!,
         start.titleColor,
         start.title);
   }

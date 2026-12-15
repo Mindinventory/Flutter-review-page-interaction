@@ -1,9 +1,8 @@
-import 'dart:math';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:review/SmilePainter.dart';
-import 'package:review/ArcChooser.dart';
+
+import 'ArcChooser.dart';
+import 'SmilePainter.dart';
 
 void main() {
   SystemChrome.setPreferredOrientations([
@@ -14,7 +13,6 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return new MaterialApp(
@@ -31,7 +29,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyReviewPage extends StatefulWidget {
-  MyReviewPage({Key key}) : super(key: key);
+  MyReviewPage({Key? key}) : super(key: key);
 
   @override
   _MyReviewPageState createState() => new _MyReviewPageState();
@@ -48,17 +46,17 @@ class _MyReviewPageState extends State<MyReviewPage>
   int slideValue = 200;
   int lastAnimPosition = 2;
 
-  AnimationController animation;
+  late AnimationController animation;
 
-  List<ArcItem> arcItems = List<ArcItem>();
+  List<ArcItem> arcItems = [];
 
-  ArcItem badArcItem;
-  ArcItem ughArcItem;
-  ArcItem okArcItem;
-  ArcItem goodArcItem;
+  late ArcItem badArcItem;
+  late ArcItem ughArcItem;
+  late ArcItem okArcItem;
+  late ArcItem goodArcItem;
 
-  Color startColor;
-  Color endColor;
+  late Color startColor;
+  late Color endColor;
 
   @override
   void initState() {
@@ -92,32 +90,38 @@ class _MyReviewPageState extends State<MyReviewPage>
           if (slideValue <= 100) {
             ratio = animation.value / 100;
             startColor =
-                Color.lerp(badArcItem.colors[0], ughArcItem.colors[0], ratio);
+                Color.lerp(badArcItem.colors[0], ughArcItem.colors[0], ratio)!;
             endColor =
-                Color.lerp(badArcItem.colors[1], ughArcItem.colors[1], ratio);
+                Color.lerp(badArcItem.colors[1], ughArcItem.colors[1], ratio)!;
           } else if (slideValue <= 200) {
             ratio = (animation.value - 100) / 100;
             startColor =
-                Color.lerp(ughArcItem.colors[0], okArcItem.colors[0], ratio);
+                Color.lerp(ughArcItem.colors[0], okArcItem.colors[0], ratio)!;
             endColor =
-                Color.lerp(ughArcItem.colors[1], okArcItem.colors[1], ratio);
+                Color.lerp(ughArcItem.colors[1], okArcItem.colors[1], ratio)!;
           } else if (slideValue <= 300) {
             ratio = (animation.value - 200) / 100;
             startColor =
-                Color.lerp(okArcItem.colors[0], goodArcItem.colors[0], ratio);
+                Color.lerp(okArcItem.colors[0], goodArcItem.colors[0], ratio)!;
             endColor =
-                Color.lerp(okArcItem.colors[1], goodArcItem.colors[1], ratio);
+                Color.lerp(okArcItem.colors[1], goodArcItem.colors[1], ratio)!;
           } else if (slideValue <= 400) {
             ratio = (animation.value - 300) / 100;
             startColor =
-                Color.lerp(goodArcItem.colors[0], badArcItem.colors[0], ratio);
+                Color.lerp(goodArcItem.colors[0], badArcItem.colors[0], ratio)!;
             endColor =
-                Color.lerp(goodArcItem.colors[1], badArcItem.colors[1], ratio);
+                Color.lerp(goodArcItem.colors[1], badArcItem.colors[1], ratio)!;
           }
         });
       });
 
     animation.animateTo(slideValue.toDouble());
+  }
+
+  @override
+  void dispose() {
+    animation.dispose();
+    super.dispose();
   }
 
   @override
@@ -136,7 +140,6 @@ class _MyReviewPageState extends State<MyReviewPage>
               child: Text(
                 "How was your experience with us?",
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headline,
               ),
             ),
           ),
@@ -196,8 +199,8 @@ class _MyReviewPageState extends State<MyReviewPage>
           Stack(
               alignment: AlignmentDirectional.bottomCenter,
               children: <Widget>[
-                ArcChooser()
-                  ..arcSelectedCallback = (int pos, ArcItem item) {
+                ArcChooser(
+                  arcSelectedCallback: (int pos, ArcItem item) {
                     int animPosition = pos - 2;
                     if (animPosition > 3) {
                       animPosition = animPosition - 4;
@@ -221,6 +224,7 @@ class _MyReviewPageState extends State<MyReviewPage>
 
                     lastAnimPosition = animPosition;
                   },
+                ),
                 Padding(
                   padding: const EdgeInsets.all(28.0),
                   child: Material(
